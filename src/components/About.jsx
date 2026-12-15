@@ -48,8 +48,8 @@ export default function About() {
                   <h2 className="mb-4" style={{ fontSize: '34px', textTransform: 'capitalize' }}>À propos de moi</h2>
                   <p style={{ fontFamily: '"Times New Roman", Times, serif' }}>Étudiant en Licence 3 d’Informatique Appliquée à la Gestion des Entreprises (IAGE) à l’ISI Dakar, je construis la partie invisible des applications : les API, les bases de données et le déploiement. Ma formation en gestion me donne un réflexe qui m’aide au quotidien : comprendre à quoi sert un système et qui l’utilisera avant d’écrire la première ligne de code.
                     Je travaille avec l’écosystème Python (Django, FastAPI, Django REST Framework) et je conçois des bases de données relationnelles avec PostgreSQL et MySQL. Je conteneurise mes applications avec Docker et je les déploie sur des serveurs Linux avec Nginx, en m’appuyant sur l’automatisation (CI/CD).
-                    Depuis septembre 2026, je suis stagiaire développeur backend chez Formuloo, à distance, avec des développeurs seniors et une organisation Agile/Scrum sous Jira. Ce stage se termine fin novembre 2026.
-                    À partir de décembre 2026, je suis disponible pour une alternance ou un stage en développement backend Python. Je suis aussi ouvert aux missions de développement d’application et aux échanges avec les communautés tech : si vous avez un projet, écrivez-moi..</p>
+                    De septembre à novembre 2026, j’ai effectué un stage de développeur backend chez Formuloo, à distance, avec des développeurs seniors et une organisation Agile/Scrum sous Jira.
+                    Je suis disponible immédiatement pour une alternance ou un stage en développement backend Python &amp; DevOps. Je suis aussi ouvert aux missions de développement d’application et aux échanges avec les communautés tech : si vous avez un projet, écrivez-moi.</p>
                   <ul className="about-info mt-4 px-md-0 px-2" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
                     <li className="d-flex" style={{ marginBottom: '6px', lineHeight: '1.4' }}><span>Nom :</span> <span>Mamadou Seck</span></li>
                     <li className="d-flex" style={{ marginBottom: '6px', lineHeight: '1.4' }}><span>Adresse :</span> <span>Sénégal, Dakar, Zac Mbao</span></li>
@@ -74,11 +74,11 @@ export default function About() {
                         alignItems: 'center',
                         gap: '24px',
                         padding: '12px 0',
-                        borderBottom: '1px solid #ececec',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      <span style={{ minWidth: '170px', fontSize: '17px', fontWeight: 600, color: '#000' }}>
+                      <span style={{ minWidth: '170px', fontSize: '17px', fontWeight: 600, color: '#ffffff' }}>
                         {skill.title}
                       </span>
                       <span style={{ fontSize: '16px', color: '#a9ae8e', fontWeight: 500 }}>

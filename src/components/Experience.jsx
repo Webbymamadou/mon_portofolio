@@ -6,8 +6,8 @@ const EXPERIENCES = [
   {
     id: 'formuloo',
     type: 'stage',
-    status: 'in_progress', // 'in_progress' | 'completed'
-    statusLabel: 'En cours',
+    status: 'completed', // 'in_progress' | 'completed'
+    statusLabel: 'Terminée',
     role: 'Développeur Backend Python',
     company: 'Formuloo',
     location: 'Télétravail • Dakar',
@@ -395,17 +395,17 @@ export default function Experience() {
           flex-wrap: wrap;
           gap: 10px;
           justify-content: center;
-          background: #fff;
+          background: #101b38;
           padding: 6px;
           border-radius: 40px;
-          border: 1px solid #e8e8e2;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
         }
 
         .experience-filter-btn {
           border: none;
           background: transparent;
-          color: #4a4a4a;
+          color: rgba(255, 255, 255, 0.8);
           padding: 9px 22px;
           border-radius: 30px;
           font-size: 14px;
@@ -415,13 +415,13 @@ export default function Experience() {
         }
 
         .experience-filter-btn:hover {
-          color: #232931;
-          background: rgba(177, 180, 147, 0.15);
+          color: #ffffff;
+          background: rgba(177, 180, 147, 0.18);
         }
 
         .experience-filter-btn.active {
           background: #b1b493;
-          color: #ffffff;
+          color: #111111;
           box-shadow: 0 4px 12px rgba(177, 180, 147, 0.35);
         }
 
@@ -434,11 +434,11 @@ export default function Experience() {
         }
 
         .experience-card {
-          background: #ffffff;
-          border: 1px solid #e8e8e2;
+          background: #101b38;
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 16px;
           overflow: hidden;
-          box-shadow: 0 4px 18px rgba(25, 25, 25, 0.035);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
           transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
           cursor: pointer;
           outline: none;
@@ -461,14 +461,14 @@ export default function Experience() {
           justify-content: space-between;
           align-items: flex-start;
           padding: 22px 28px;
-          background: #fbfbf9;
+          background: #132042;
           border-bottom: 1px solid transparent;
           gap: 16px;
           transition: border-bottom-color 0.25s ease, background 0.25s ease;
         }
 
         .experience-card.is-expanded .exp-card-header {
-          border-bottom-color: #f0f0ea;
+          border-bottom-color: rgba(255, 255, 255, 0.1);
         }
 
         @media (max-width: 768px) {
@@ -501,7 +501,7 @@ export default function Experience() {
         .exp-role-title {
           font-size: 21px;
           font-weight: 700;
-          color: #232931;
+          color: #ffffff;
           margin: 0 0 8px 0;
           line-height: 1.3;
         }
@@ -511,7 +511,7 @@ export default function Experience() {
           flex-wrap: wrap;
           gap: 18px;
           font-size: 13px;
-          color: #777;
+          color: rgba(255, 255, 255, 0.72);
         }
 
         .exp-header-right {
@@ -570,9 +570,9 @@ export default function Experience() {
         }
 
         .exp-status-pill.status-completed {
-          background: #f1f4ea;
-          color: #556041;
-          border: 1px solid #d8dfcd;
+          background: rgba(177, 180, 147, 0.16);
+          color: #e5e7cf;
+          border: 1px solid rgba(177, 180, 147, 0.4);
         }
 
         .exp-status-pill.status-completed .status-dot {
@@ -589,8 +589,8 @@ export default function Experience() {
           width: 30px;
           height: 30px;
           border-radius: 50%;
-          background: #f0f0ea;
-          color: #7b805c;
+          background: rgba(255, 255, 255, 0.1);
+          color: #ffffff;
           font-size: 11px;
           transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), background 0.25s ease, color 0.25s ease;
         }
@@ -628,14 +628,14 @@ export default function Experience() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.6px;
-          color: #232931;
+          color: #ffffff;
           margin-bottom: 10px;
         }
 
         .exp-summary-text {
           font-family: "Times New Roman", Times, serif;
           font-size: 16px;
-          color: #444;
+          color: rgba(255, 255, 255, 0.84);
           line-height: 1.65;
           margin-bottom: 22px;
         }
@@ -655,7 +655,7 @@ export default function Experience() {
           gap: 10px;
           font-family: "Times New Roman", Times, serif;
           font-size: 16px;
-          color: #333;
+          color: rgba(255, 255, 255, 0.84);
           line-height: 1.5;
           word-break: break-word;
           overflow-wrap: anywhere;
@@ -674,7 +674,7 @@ export default function Experience() {
           justify-content: space-between;
           align-items: center;
           padding: 14px 18px;
-          background: #f7f8f3;
+          background: rgba(255, 255, 255, 0.05);
           border-left: 4px solid #b1b493;
           border-radius: 0 10px 10px 0;
           margin-bottom: 22px;
@@ -692,20 +692,20 @@ export default function Experience() {
           font-size: 11px;
           font-weight: 700;
           text-transform: uppercase;
-          color: #7b805c;
+          color: #b1b493;
           letter-spacing: 0.5px;
           margin-bottom: 2px;
         }
 
         .platform-name {
           font-size: 15px;
-          color: #232931;
+          color: #ffffff;
           display: block;
         }
 
         .platform-desc {
           font-size: 13px;
-          color: #666;
+          color: rgba(255, 255, 255, 0.75);
           margin: 2px 0 0 0;
         }
 
@@ -733,13 +733,13 @@ export default function Experience() {
           flex-wrap: wrap;
           gap: 10px;
           padding-top: 14px;
-          border-top: 1px dashed #ecece6;
+          border-top: 1px dashed rgba(255, 255, 255, 0.14);
         }
 
         .tech-label {
           font-size: 12px;
           font-weight: 700;
-          color: #888;
+          color: rgba(255, 255, 255, 0.65);
           text-transform: uppercase;
           letter-spacing: 0.5px;
         }
@@ -754,16 +754,16 @@ export default function Experience() {
           display: inline-block;
           font-size: 12px;
           font-weight: 600;
-          color: #4a4d3a;
-          background: #f1f3e9;
-          border: 1px solid #e1e4d3;
+          color: #ffffff;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.16);
           padding: 3px 10px;
           border-radius: 5px;
           transition: background 0.2s;
         }
 
         .tech-badge:hover {
-          background: #e4e7d6;
+          background: rgba(177, 180, 147, 0.25);
         }
 
         @media (max-width: 768px) {

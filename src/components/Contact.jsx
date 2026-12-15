@@ -180,7 +180,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleInputChange}
                       className="form-control"
-                      placeholder="Votre nom"
+                      placeholder="Votre nom (ex : Moussa Diop)"
                       autoComplete="name"
                       maxLength={100}
                       required
@@ -200,7 +200,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleInputChange}
                       className="form-control"
-                      placeholder="Votre e-mail"
+                      placeholder="Votre e-mail (ex : moussa@entreprise.com)"
                       autoComplete="email"
                       maxLength={254}
                       required
@@ -220,7 +220,7 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleInputChange}
                       className="form-control"
-                      placeholder="Sujet"
+                      placeholder="Sujet (ex : Alternance / Projet API Django)"
                       maxLength={150}
                       required
                     />
@@ -240,7 +240,7 @@ export default function Contact() {
                       cols="30"
                       rows="7"
                       className="form-control"
-                      placeholder="Votre message"
+                      placeholder="Votre message (ex : Bonjour Mamadou, nous souhaitons échanger au sujet d'une opportunité ou d'un projet...)"
                       maxLength={5000}
                       required
                     />

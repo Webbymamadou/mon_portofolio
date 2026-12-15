@@ -428,13 +428,10 @@ h1, h2, h3, h4, h5,
 					text-align: center;
 				}
 				.one-third{
-					width: 70%;
+					width: 55%;
 					position: relative;
 					height: 750px;
 					z-index: -1;
-					-webkit-box-shadow: 20px -20px 69px -27px rgba(0,0,0,0.16);
-					-moz-box-shadow: 20px -20px 69px -27px rgba(0,0,0,0.16);
-					box-shadow: 20px -20px 69px -27px rgba(0,0,0,0.16);
 					.overlay,.overlay-1{
 						position: absolute;
 						left: -7%;
@@ -1791,27 +1788,31 @@ textarea.form-control {
 	}
 
 	.form-control {
-		height: 36px;
-		background: $white;
-		color: rgba(0,0,0,.5);
+		height: 46px;
+		background: #090f20 !important;
+		color: #ffffff !important;
 		font-size: 14px;
-		border-radius: 2px;
+		border-radius: 10px !important;
 		box-shadow: none !important;
-		border: 2px solid $primary;
+		border: 1px solid rgba(255, 255, 255, 0.2) !important;
+		&::placeholder,
 		&::-webkit-input-placeholder { /* Chrome/Opera/Safari */
-		  color: rgba(0,0,0,.5) !important;
+		  color: rgba(255, 255, 255, 0.42) !important;
+		  opacity: 1 !important;
 		}
 		&::-moz-placeholder { /* Firefox 19+ */
-		  color: rgba(0,0,0,.5) !important;
+		  color: rgba(255, 255, 255, 0.42) !important;
+		  opacity: 1 !important;
 		}
 		&:-ms-input-placeholder { /* IE 0+ */
-		  color: rgba(0,0,0,.5) !important;
+		  color: rgba(255, 255, 255, 0.42) !important;
 		}
 		&:-moz-placeholder { /* Firefox 18- */
-		  color: rgba(0,0,0,.5) !important;
+		  color: rgba(255, 255, 255, 0.42) !important;
 		}
 		&:focus, &:active {
 			border-color: $primary !important;
+			box-shadow: 0 0 0 3px rgba($primary, 0.22) !important;
 		}
 	}
 	textarea.form-control {
@@ -2251,9 +2252,6 @@ textarea.form-control {
     overflow: hidden !important;
     flex: 0 0 auto !important;
     z-index: 1 !important;
-
-    border-radius: 12px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
   }
 
   /* IMAGE ANIMÉE EN ARRIÈRE-PLAN */
@@ -2433,5 +2431,540 @@ textarea.form-control {
   #accueil-section .container-fluid {
     padding-left: 12px !important;
     padding-right: 12px !important;
+  }
+}
+
+/* Barre défilante de technologies pleine largeur en bas du Hero */
+.hero-tech-ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 5;
+  background: rgba(7, 10, 18, 0.94);
+  border-top: 2px solid $primary;
+  border-bottom: 2px solid $primary;
+  padding: 11px 0;
+  overflow: hidden;
+  white-space: nowrap;
+
+  @include media-breakpoint-down(md) {
+    position: relative;
+    margin-top: 20px;
+  }
+}
+
+.hero-tech-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  animation: heroTechTickerScroll 22s linear infinite;
+
+  .ticker-item {
+    font-size: 14px;
+    font-weight: 600;
+    color: $white;
+    letter-spacing: 0.02em;
+  }
+
+  .ticker-star {
+    font-size: 13px;
+    color: $primary;
+  }
+}
+
+@keyframes heroTechTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Portrait rond et centré sur la tête dans le Hero */
+#accueil-section .slider-text > .one-third.hero-round-stage {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  background: transparent !important;
+
+  @include media-breakpoint-down(md) {
+    height: auto !important;
+    padding: 16px 0 8px !important;
+  }
+}
+
+#accueil-section .slider-text > .one-third.hero-round-stage > .hero-round-photo {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 380px !important;
+  height: 380px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex-shrink: 0;
+
+  @include media-breakpoint-down(lg) {
+    width: 320px !important;
+    height: 320px !important;
+  }
+
+  @include media-breakpoint-down(md) {
+    width: 240px !important;
+    height: 240px !important;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+}
+
+/* ==========================================================
+   THÈME SOMBRE BLEU NUIT & NOIR
+   ========================================================== */
+body {
+  background: linear-gradient(180deg, #070a12 0%, #0d1633 50%, #070a12 100%) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  color: #ffffff !important;
+}
+
+/* Éliminer les grands espaces à gauche et à droite dans tout le site */
+@include media-breakpoint-up(lg) {
+  .container {
+    max-width: 95% !important;
+  }
+}
+
+/* Tailles de police normales et équilibrées sur tout le site */
+body {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+.heading-section h2 {
+  font-size: 28px !important;
+}
+
+.heading-section p,
+.ftco-about p,
+.services p,
+#experience-section .exp-summary-text,
+#experience-section .exp-mission-item {
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+}
+
+#experience-section .exp-role-title {
+  font-size: 18px !important;
+}
+
+.ftco-navbar-light {
+  background: rgba(7, 10, 18, 0.85) !important;
+  backdrop-filter: blur(8px);
+
+  .navbar-brand {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    white-space: nowrap;
+  }
+
+  .navbar-nav > .nav-item > .nav-link {
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 12.5px !important;
+    padding: 12px 11px !important;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+
+    &:hover,
+    &.active {
+      color: $primary !important;
+    }
+  }
+
+  .navbar-toggler {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+
+  &.scrolled {
+    background: rgba(9, 14, 30, 0.96) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
+
+    .navbar-brand {
+      color: #ffffff !important;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88) !important;
+
+      &.active {
+        color: $primary !important;
+      }
+    }
+
+    .navbar-toggler {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+  }
+}
+
+#accueil-section {
+  background:
+    radial-gradient(circle at 75% 45%, rgba(23, 45, 108, 0.48) 0%, transparent 55%),
+    linear-gradient(135deg, #070a12 0%, #0f1e4a 55%, #070a12 100%) !important;
+
+  .one-forth .text h1 {
+    color: #ffffff !important;
+
+    span {
+      color: $primary !important;
+    }
+  }
+
+  .one-forth .text p,
+  .one-forth .text p.mb-4 {
+    color: rgba(255, 255, 255, 0.82) !important;
+  }
+
+  .btn-outline-primary {
+    color: #ffffff !important;
+    border-color: $primary !important;
+
+    &:hover {
+      background: $primary !important;
+      color: #111111 !important;
+    }
+  }
+}
+
+.bg-light {
+  background: linear-gradient(180deg, #091024 0%, #0e1a3d 100%) !important;
+}
+
+.ftco-section,
+#apropos-section,
+#experience-section,
+#competence-section,
+#services-section,
+#projects-section,
+#contact-section {
+  background: linear-gradient(180deg, #080e20 0%, #0d1838 50%, #080d1c 100%) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.ftco-hireme {
+  background: linear-gradient(135deg, #0b1533 0%, #132557 100%) !important;
+}
+
+.bg-white,
+.services,
+.skill-card,
+.contact-form,
+.ftco-about .img-about,
+#experience-section .exp-card,
+#experience-section .experience-card,
+#experience-section .experience-filter-group,
+#projects-section .project-card {
+  background: #101b38 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+#experience-section .experience-filter-btn {
+  color: rgba(255, 255, 255, 0.82) !important;
+
+  &:hover {
+    color: #ffffff !important;
+    background: rgba($primary, 0.2) !important;
+  }
+
+  &.active {
+    background: $primary !important;
+    color: #111111 !important;
+  }
+}
+
+#experience-section .experience-card {
+  .exp-company,
+  .exp-type,
+  .exp-location,
+  .exp-date,
+  .exp-period,
+  .exp-meta,
+  .exp-summary,
+  .exp-role,
+  span,
+  p {
+    color: rgba(255, 255, 255, 0.84) !important;
+  }
+
+  h3, h4, .exp-title, .exp-role {
+    color: #ffffff !important;
+  }
+
+  .exp-status-badge,
+  .exp-toggle-btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+  }
+}
+
+/* Textes lisibles sur toutes les sections sombres */
+#apropos-section p,
+#apropos-section li,
+#experience-section p,
+#experience-section li,
+#experience-section .exp-period,
+#experience-section .exp-company,
+#experience-section .exp-summary,
+#experience-section .exp-bullet,
+#experience-section .exp-project-desc,
+#projects-section p,
+#projects-section .project-desc,
+#projects-section .project-category,
+#competence-section p,
+#competence-section .text-muted,
+#services-section p,
+.ftco-counter .text span,
+.ftco-about ul.about-info li span,
+.heading-section p,
+.contact-section .box p,
+.contact-section .box a,
+footer p,
+footer a {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.services h3,
+.skill-card h3,
+.skill-card .h5,
+.progress-circle .circle-progress-value,
+.progress-circle .circle-progress-value .h2,
+.progress-circle .circle-progress-value sup,
+#experience-section h3,
+#experience-section h4,
+#experience-section .exp-role,
+#experience-section .exp-project-name,
+#projects-section h3,
+#projects-section .project-title,
+.ftco-counter .text strong.number,
+.ftco-about ul.about-info li span:first-child,
+.contact-section .box h3 {
+  color: #ffffff !important;
+}
+
+#experience-section .exp-pill-btn,
+#projects-section .tech-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+#experience-section .exp-modal,
+#projects-section .project-modal {
+  background: #0f1a36 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+
+  p, li, span {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  h2, h3, h4, strong {
+    color: #ffffff !important;
+  }
+}
+
+#experience-section .exp-modal-close,
+#projects-section .modal-close-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.contact-form {
+  border-radius: 18px !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
+
+  .form-control {
+    background: #090f20 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 13px 16px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder,
+    &::-webkit-input-placeholder,
+    &::-moz-placeholder {
+      color: rgba(255, 255, 255, 0.42) !important;
+      opacity: 1 !important;
+    }
+
+    &:focus {
+      border-color: $primary !important;
+      box-shadow: 0 0 0 3px rgba($primary, 0.22) !important;
+    }
+  }
+
+  textarea.form-control {
+    min-height: 150px;
+  }
+
+  .btn-primary {
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+  }
+}
+
+.contact-section .dbox .text p,
+.contact-section .dbox .text p span {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.contact-section .dbox .text p a {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 400;
+
+  &:hover {
+    color: $primary !important;
+  }
+}
+
+/* ==========================================================
+   ÉCRAN D'INTRO (SPLASH SCREEN ~4 SECONDES)
+   ========================================================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(30, 64, 175, 0.28) 0%, transparent 55%),
+    linear-gradient(160deg, #050811 0%, #0b1430 50%, #050811 100%);
+  padding: 24px;
+  text-align: center;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.splash-logo-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.splash-logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    #60a5fa,
+    #b1b493,
+    #ffffff,
+    #1e40af,
+    #60a5fa
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: splashSpin 2.4s linear infinite;
+}
+
+.splash-logo-inner {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #091126;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 36px rgba(96, 165, 250, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-logo-svg {
+  width: 58px;
+  height: 58px;
+}
+
+.splash-title {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #60a5fa 0%, #ffffff 50%, #b1b493 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media (max-width: 576px) {
+    font-size: 30px;
+  }
+}
+
+.splash-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  margin: 0;
+
+  @media (max-width: 576px) {
+    font-size: 10.5px;
+    letter-spacing: 2.2px;
+  }
+}
+
+.splash-progress-track {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 60vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #b1b493);
+}
+
+@keyframes splashSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

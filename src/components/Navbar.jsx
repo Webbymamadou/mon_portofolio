@@ -65,7 +65,7 @@ export default function Navbar() {
     >
       <div className="container">
         <a className="navbar-brand" href="#accueil-section" onClick={(e) => handleNavClick(e, 'accueil-section')}>
-          Mon Portfolio<span>.</span>
+          Mamadou Seck<span>.</span>
         </a>
         <button 
           className={`navbar-toggler ${isMenuOpen ? 'active' : ''}`}
