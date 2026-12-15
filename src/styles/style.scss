@@ -1043,22 +1043,29 @@ h1, h2, h3, h4, h5,
 /* Grille de compétences moderne et robuste */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px;
   width: 100%;
+
+  > div {
+    min-width: 0;
+  }
 }
 
 .skill-card {
   background: $white;
-  border-radius: 8px;
+  border-radius: 12px;
   box-shadow: 0px 10px 30px -10px rgba(0, 0, 0, 0.08);
-  padding: 30px 20px;
+  padding: 26px 18px;
   height: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
+  overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   
   &:hover {
@@ -1103,7 +1110,7 @@ h1, h2, h3, h4, h5,
     .percentage-number {
       font-size: 28px;
       font-weight: 700;
-      color: $black;
+      color: #ffffff !important;
       margin: 0;
       line-height: 1;
 
@@ -1112,12 +1119,22 @@ h1, h2, h3, h4, h5,
         font-weight: 500;
         top: -0.2em;
         margin-left: 2px;
+        color: #ffffff !important;
       }
     }
   }
 
   .skill-stats-row {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+
+    .skill-stat-col {
+      flex: 1 1 110px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
     width: 100%;
     margin-top: 20px;
     border-top: 1px solid rgba(0, 0, 0, 0.05);
