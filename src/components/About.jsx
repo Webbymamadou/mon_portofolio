@@ -71,11 +71,11 @@ export default function About() {
                       key={skill.title}
                       style={{
                         display: 'flex',
+                        flexWrap: 'wrap',
                         alignItems: 'center',
-                        gap: '24px',
+                        gap: '6px 24px',
                         padding: '12px 0',
                         borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-                        whiteSpace: 'nowrap',
                       }}
                     >
                       <span style={{ minWidth: '170px', fontSize: '17px', fontWeight: 600, color: '#ffffff' }}>

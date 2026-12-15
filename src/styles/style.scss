@@ -2539,6 +2539,19 @@ h1, h2, h3, h4, h5,
   color: #ffffff !important;
 }
 
+/* Empêcher tout débordement horizontal sur mobile et desktop */
+html,
+body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+}
+
+section,
+.ftco-section,
+footer {
+  overflow-x: hidden !important;
+}
+
 /* Éliminer les grands espaces à gauche et à droite dans tout le site */
 @include media-breakpoint-up(lg) {
   .container {
