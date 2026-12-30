@@ -1137,7 +1137,7 @@ h1, h2, h3, h4, h5,
     }
     width: 100%;
     margin-top: 20px;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 15px;
   }
 
@@ -1146,7 +1146,7 @@ h1, h2, h3, h4, h5,
     padding: 0 10px;
     
     &:first-child {
-      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .skill-stat-title {
@@ -1159,10 +1159,11 @@ h1, h2, h3, h4, h5,
 
     .skill-stat-desc {
       font-size: 13px;
-      color: lighten($black, 40%);
+      color: rgba(255, 255, 255, 0.78);
       line-height: 1.4;
       display: block;
-      white-space: nowrap; /* Évite les retours à la ligne bizarres pour les courtes descriptions */
+      white-space: normal;
+      overflow-wrap: break-word;
     }
   }
 }
@@ -2695,6 +2696,19 @@ body {
 
 .ftco-hireme {
   background: linear-gradient(135deg, #060912 0%, #0b1222 100%) !important;
+
+  .btn-white {
+    background: $primary !important;
+    border: 1px solid $primary !important;
+    color: #111111 !important;
+    font-weight: 600 !important;
+
+    &:hover {
+      background: #c5c8a8 !important;
+      border-color: #c5c8a8 !important;
+      color: #111111 !important;
+    }
+  }
 }
 
 .bg-white,
@@ -2822,6 +2836,28 @@ footer a {
 
   p, li, span {
     color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .project-modal-subtitle {
+    color: #f2761d !important;
+  }
+
+  .project-modal-category {
+    background: rgba(9, 13, 22, 0.88) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+
+  .project-modal-tech span {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+
+  .project-action-private {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
   }
 
   h2, h3, h4, strong {

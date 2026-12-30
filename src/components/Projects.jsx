@@ -95,22 +95,22 @@ const PROJECTS = [
  * déjà chargé dans le index.html du projet.
  */
 const TECH_ICONS = {
-  'Django REST Framework': { icon: 'fa-code', short: 'DRF', color: '#a30000', bg: 'rgba(163, 0, 0, 0.08)' },
-  Django: { icon: 'fa-leaf', short: 'Dj', color: '#092e20', bg: 'rgba(9, 46, 32, 0.09)' },
-  PostgreSQL: { icon: 'fa-database', short: 'PG', color: '#336791', bg: 'rgba(51, 103, 145, 0.1)' },
-  'Tailwind CSS': { icon: 'fa-paint-brush', short: 'TW', color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.1)' },
-  JavaScript: { icon: 'fa-file-code-o', short: 'JS', color: '#d49a00', bg: 'rgba(247, 223, 30, 0.18)' },
-  React: { icon: 'fa-code', short: 'R', color: '#0088cc', bg: 'rgba(97, 218, 251, 0.16)' },
-  JWT: { icon: 'fa-lock', short: 'JWT', color: '#6b46c1', bg: 'rgba(107, 70, 193, 0.1)' },
-  Celery: { icon: 'fa-tasks', short: 'Ce', color: '#37814a', bg: 'rgba(55, 129, 74, 0.1)' },
-  Docker: { icon: 'fa-cube', short: 'D', color: '#2496ed', bg: 'rgba(36, 150, 237, 0.1)' },
-  FastAPI: { icon: 'fa-bolt', short: 'FA', color: '#05998b', bg: 'rgba(5, 153, 139, 0.1)' },
-  'Framer Motion': { icon: 'fa-magic', short: 'FM', color: '#bb2689', bg: 'rgba(187, 38, 137, 0.1)' },
-  Sass: { icon: 'fa-paint-brush', short: 'Sa', color: '#cf649a', bg: 'rgba(207, 100, 154, 0.12)' },
-  'GitHub Actions': { icon: 'fa-github', short: 'GH', color: '#24292e', bg: 'rgba(36, 41, 46, 0.08)' },
-  TypeScript: { icon: 'fa-file-code-o', short: 'TS', color: '#3178c6', bg: 'rgba(49, 120, 198, 0.1)' },
-  Nginx: { icon: 'fa-server', short: 'N', color: '#009639', bg: 'rgba(0, 150, 57, 0.1)' },
-  Python: { icon: 'fa-code', short: 'Py', color: '#3776ab', bg: 'rgba(55, 118, 171, 0.1)' },
+  'Django REST Framework': { icon: 'fa-code', short: 'DRF', color: '#f87171', bg: 'rgba(248, 113, 113, 0.14)' },
+  Django: { icon: 'fa-leaf', short: 'Dj', color: '#4ade80', bg: 'rgba(74, 222, 128, 0.14)' },
+  PostgreSQL: { icon: 'fa-database', short: 'PG', color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.14)' },
+  'Tailwind CSS': { icon: 'fa-paint-brush', short: 'TW', color: '#22d3ee', bg: 'rgba(34, 211, 238, 0.14)' },
+  JavaScript: { icon: 'fa-file-code-o', short: 'JS', color: '#facc15', bg: 'rgba(250, 204, 21, 0.15)' },
+  React: { icon: 'fa-code', short: 'R', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
+  JWT: { icon: 'fa-lock', short: 'JWT', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.15)' },
+  Celery: { icon: 'fa-tasks', short: 'Ce', color: '#86efac', bg: 'rgba(134, 239, 172, 0.14)' },
+  Docker: { icon: 'fa-cube', short: 'D', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
+  FastAPI: { icon: 'fa-bolt', short: 'FA', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)' },
+  'Framer Motion': { icon: 'fa-magic', short: 'FM', color: '#f472b6', bg: 'rgba(244, 114, 182, 0.15)' },
+  Sass: { icon: 'fa-paint-brush', short: 'Sa', color: '#f9a8d4', bg: 'rgba(249, 168, 212, 0.15)' },
+  'GitHub Actions': { icon: 'fa-github', short: 'GH', color: '#e2e8f0', bg: 'rgba(226, 232, 240, 0.14)' },
+  TypeScript: { icon: 'fa-file-code-o', short: 'TS', color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.15)' },
+  Nginx: { icon: 'fa-server', short: 'N', color: '#4ade80', bg: 'rgba(74, 222, 128, 0.14)' },
+  Python: { icon: 'fa-code', short: 'Py', color: '#93c5fd', bg: 'rgba(147, 197, 253, 0.15)' },
 };
 
 function TechIcons({ technologies = [] }) {
@@ -120,8 +120,8 @@ function TechIcons({ technologies = [] }) {
         const tech = TECH_ICONS[technology] || {
           icon: 'fa-code',
           short: technology.slice(0, 2),
-          color: '#555555',
-          bg: '#fafaf8',
+          color: '#e2e8f0',
+          bg: 'rgba(255, 255, 255, 0.08)',
         };
 
         return (
@@ -130,8 +130,8 @@ function TechIcons({ technologies = [] }) {
             className="project-tech-icon"
             style={{
               color: tech.color,
-              backgroundColor: tech.bg || '#fafaf8',
-              borderColor: tech.color ? `${tech.color}35` : '#f0f0ed',
+              backgroundColor: tech.bg || 'rgba(255, 255, 255, 0.08)',
+              borderColor: tech.color ? `${tech.color}40` : 'rgba(255, 255, 255, 0.14)',
             }}
             title={technology}
             aria-label={technology}
@@ -427,7 +427,7 @@ export default function Projects() {
           position: relative;
           height: 205px;
           overflow: hidden;
-          background: #efefeb;
+          background: #0b101b;
         }
 
         .projects-modern .project-card-image::after {
@@ -469,8 +469,9 @@ export default function Projects() {
           gap: 7px;
           padding: 9px 12px;
           border-radius: 7px;
-          background: #fff;
-          color: #242424;
+          background: rgba(9, 13, 22, 0.88);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          color: #ffffff;
           font-size: 12px;
           font-weight: 600;
           opacity: 0;
@@ -520,18 +521,20 @@ export default function Projects() {
         }
 
         .projects-modern .project-access-public {
-          color: #256b45;
-          background: #eaf6ee;
+          color: #4ade80;
+          background: rgba(34, 197, 94, 0.14);
+          border: 1px solid rgba(74, 222, 128, 0.3);
         }
 
         .projects-modern .project-access-private {
-          color: #6b6258;
-          background: #f2f0ed;
+          color: rgba(255, 255, 255, 0.78);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .projects-modern .project-card-subtitle {
           margin: 8px 0 12px;
-          color: #858585;
+          color: rgba(255, 255, 255, 0.74);
           font-size: 13px;
           line-height: 1.6;
         }
@@ -543,7 +546,7 @@ export default function Projects() {
           gap: 9px;
           margin-top: auto;
           padding: 12px 0 15px;
-          border-bottom: 1px solid #f0f0ed;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .projects-modern .project-tech-icon {
@@ -553,10 +556,10 @@ export default function Projects() {
           justify-content: center;
           width: 35px;
           height: 35px;
-          border: 1px solid #f0f0ed;
+          border: 1px solid rgba(255, 255, 255, 0.14);
           border-radius: 9px;
-          background: #fafaf8;
-          color: #555;
+          background: rgba(255, 255, 255, 0.06);
+          color: #e2e8f0;
           font-size: 19px;
           transition: transform 0.2s ease, background 0.2s ease;
         }
@@ -599,7 +602,7 @@ export default function Projects() {
           align-items: center;
           justify-content: space-between;
           padding-top: 14px;
-          color: #858585;
+          color: rgba(255, 255, 255, 0.78);
           font-size: 12px;
           font-weight: 600;
         }
@@ -661,7 +664,7 @@ export default function Projects() {
         .project-modal-image {
           position: relative;
           height: 230px;
-          background: #efefeb;
+          background: #0b101b;
         }
 
         .project-modal-image img {
@@ -675,10 +678,12 @@ export default function Projects() {
           position: absolute;
           left: 20px;
           bottom: 17px;
-          padding: 7px 11px;
-          border-radius: 5px;
-          background: #fff;
-          color: #333;
+          padding: 7px 12px;
+          border-radius: 6px;
+          background: rgba(9, 13, 22, 0.88);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          backdrop-filter: blur(6px);
+          color: #ffffff;
           font-size: 11px;
           font-weight: 700;
         }
@@ -727,12 +732,13 @@ export default function Projects() {
         }
 
         .project-modal-tech span {
-          padding: 7px 10px;
-          border: 1px solid #e8e8e3;
+          padding: 7px 12px;
+          border: 1px solid rgba(255, 255, 255, 0.16);
           border-radius: 6px;
-          background: #fafaf8;
-          color: #555;
+          background: rgba(255, 255, 255, 0.08);
+          color: #f1f5f9;
           font-size: 12px;
+          font-weight: 600;
         }
 
         .project-modal-actions {
@@ -741,7 +747,7 @@ export default function Projects() {
           gap: 10px;
           margin-top: 24px;
           padding-top: 18px;
-          border-top: 1px solid #eeeeea;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .project-action {
@@ -767,9 +773,9 @@ export default function Projects() {
         }
 
         .project-action-private {
-          border: 1px solid #e8e5df;
-          background: #f7f6f3;
-          color: #6d675e;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          background: rgba(255, 255, 255, 0.08);
+          color: rgba(255, 255, 255, 0.85);
         }
 
         @media (max-width: 991px) {

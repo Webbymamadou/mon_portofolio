@@ -75,13 +75,13 @@ function SkillCard({ skill }) {
       {/* Jauge circulaire en vecteur SVG animé avec Framer Motion */}
       <div className="circle-progress-wrapper">
         <svg width="150" height="150" viewBox="0 0 150 150">
-          {/* Cercle de fond (rail gris) */}
+          {/* Cercle de fond (rail discret) */}
           <circle
             cx="75"
             cy="75"
             r={radius}
             fill="none"
-            stroke="#eee"
+            stroke="rgba(255, 255, 255, 0.12)"
             strokeWidth={strokeWidth}
           />
           {/* Cercle actif de progression avec transition fluide */}
