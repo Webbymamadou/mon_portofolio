@@ -2625,7 +2625,44 @@ body {
 
   .navbar-toggler {
     color: #ffffff !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 8px;
+    padding: 6px 12px !important;
+  }
+
+  @include media-breakpoint-down(md) {
+    .navbar-collapse.show {
+      background: #121a2b !important;
+      border: 1px solid rgba(177, 180, 147, 0.28);
+      border-radius: 12px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      padding: 6px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+
+      .navbar-nav {
+        padding-bottom: 4px !important;
+
+        > .nav-item {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          > .nav-link {
+            color: #ffffff !important;
+            padding: 12px 6px !important;
+
+            &:hover,
+            &.active {
+              color: $primary !important;
+            }
+          }
+        }
+      }
+    }
   }
 
   &.scrolled {
