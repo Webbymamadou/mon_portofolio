@@ -165,7 +165,13 @@ export default function Experience() {
   const handleCardToggle = (id, e) => {
     // Si l'utilisateur clique sur un lien externe, laisser le lien s'ouvrir sans refermer
     if (e.target.closest('a')) return;
-    setExpandedId((prev) => (prev === id ? null : id));
+    const isCurrentlyOpen = expandedId === id || hoveredId === id;
+    if (isCurrentlyOpen) {
+      setExpandedId(null);
+      setHoveredId(null);
+    } else {
+      setExpandedId(id);
+    }
   };
 
   return (
@@ -224,8 +230,16 @@ export default function Experience() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.4, delay: index * 0.08 }}
-                    onMouseEnter={() => setHoveredId(exp.id)}
-                    onMouseLeave={() => setHoveredId(null)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse') {
+                        setHoveredId(exp.id);
+                      }
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === 'mouse') {
+                        setHoveredId(null);
+                      }
+                    }}
                     onClick={(e) => handleCardToggle(exp.id, e)}
                     role="button"
                     tabIndex={0}
@@ -395,11 +409,11 @@ export default function Experience() {
           flex-wrap: wrap;
           gap: 10px;
           justify-content: center;
-          background: #101b38;
+          background: #090d16;
           padding: 6px;
           border-radius: 40px;
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
         }
 
         .experience-filter-btn {
@@ -434,11 +448,11 @@ export default function Experience() {
         }
 
         .experience-card {
-          background: #101b38;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: #090d16;
+          border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 16px;
           overflow: hidden;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
           transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
           cursor: pointer;
           outline: none;
@@ -461,7 +475,7 @@ export default function Experience() {
           justify-content: space-between;
           align-items: flex-start;
           padding: 22px 28px;
-          background: #132042;
+          background: #0b101b;
           border-bottom: 1px solid transparent;
           gap: 16px;
           transition: border-bottom-color 0.25s ease, background 0.25s ease;
@@ -540,17 +554,17 @@ export default function Experience() {
         }
 
         .exp-status-pill.status-in_progress {
-          background: #eef7ed;
-          color: #2b7a37;
-          border: 1px solid #c2e5bf;
+          background: rgba(34, 197, 94, 0.15);
+          color: #4ade80;
+          border: 1px solid rgba(74, 222, 128, 0.38);
         }
 
         .exp-status-pill.status-in_progress .status-dot {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #34a853;
-          box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.7);
+          background: #4ade80;
+          box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
           animation: statusPulse 1.8s infinite;
         }
 
@@ -597,13 +611,13 @@ export default function Experience() {
 
         .experience-card:hover .exp-toggle-icon {
           background: rgba(177, 180, 147, 0.25);
-          color: #232931;
+          color: #ffffff;
         }
 
         .exp-toggle-icon.open {
           transform: rotate(180deg);
           background: #b1b493;
-          color: #ffffff;
+          color: #111111;
         }
 
         .exp-collapsible-wrapper {
